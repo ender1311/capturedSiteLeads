@@ -631,11 +631,11 @@ describe("sweep start cutoff (I2)", () => {
     for (const c of h.runHomepageFixes.mock.calls) expect(c[0].deadlineMs).toBeGreaterThanOrEqual(240_000);
   });
 
-  it("the queue cron runs every 15 minutes through the morning, since each run builds about one lead", async () => {
+  it("the queue cron runs hourly through the day: each run builds about one lead, and Neon must be able to sleep", async () => {
     const fs = await import("node:fs");
     const cfg = JSON.parse(fs.readFileSync("vercel.json", "utf8")) as { crons: { path: string; schedule: string }[] };
     const queue = cfg.crons.find((c) => c.path.includes("queue=1"))!;
-    expect(queue.schedule).toBe("*/15 12-16 * * *");
+    expect(queue.schedule).toBe("0 12-23 * * *");
   });
 });
 
