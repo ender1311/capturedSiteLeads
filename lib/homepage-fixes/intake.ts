@@ -36,7 +36,7 @@ const MAX_PER_SWEEP = 20;
 // budget, and a new lead starts only in the first 30 s, so every lead built gets at least 240 s:
 // room for a full worst-case run (capture, write, look check, PDF, delivery), never killed with a
 // row half done. In practice a run builds one slow lead (plus any fast re-sends or can't-sees), so
-// the queue cron runs every 15 minutes through the morning (vercel.json).
+// the queue cron runs hourly through the day (vercel.json).
 const LATEST_START_MS = 30_000;
 
 const intakeSchema = z.object({
@@ -297,7 +297,7 @@ export async function processLead(leadId: string, opts: { deadlineMs?: number } 
 }
 
 /**
- * Cron body. Default (every 15 minutes): alerts once for each row stuck in `processing`, then
+ * Cron body. Default (hourly): alerts once for each row stuck in `processing`, then
  * re-runs leads in `retrying` once. `queue` (7:00 Eastern): builds `queued` leads oldest first,
  * up to what the day's cap allows; a queued lead whose person already got a report for this site
  * in the last 7 days gets that report again instead. Both take at most 20 leads, one at a time,

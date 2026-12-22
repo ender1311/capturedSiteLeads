@@ -105,7 +105,7 @@ Submit the live form with Dan's email. Confirm:
 - A row shows in https://beaconfrontier.com/admin/site/capturedsites.
 - The MailerLite subscriber has the `hf_*` fields filled.
 - **An alert reaches Dan.** Submit one coming-soon or unreachable site (for example with `curl` and the webhook secret) and confirm Dan gets the alert email.
-- **The crons are deployed:** Vercel → capturedSiteLeads → Settings → Cron Jobs lists `/api/cron/homepage-fixes` (every 15 minutes) and `/api/cron/homepage-fixes?queue=1` (every 15 minutes, 12:00 to 16:45 UTC).
+- **The crons are deployed:** Vercel → capturedSiteLeads → Settings → Cron Jobs lists `/api/cron/homepage-fixes` (hourly) and `/api/cron/homepage-fixes?queue=1` (hourly, 12:00 to 23:00 UTC).
 
 ## 7. Pre-launch: 10-site batch for Maggie
 
